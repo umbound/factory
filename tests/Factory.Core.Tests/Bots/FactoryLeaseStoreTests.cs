@@ -18,30 +18,30 @@ public sealed class FactoryLeaseStoreTests : IDisposable
         var clock = new ManualClock(new DateTimeOffset(2026, 12, 30, 12, 0, 0, TimeSpan.Zero));
         var store = new FactoryLeaseStore(DbPath, clock);
 
-        var first = store.TryAcquire("shepherd", "rtkelly-labs/Diffra", "rtkelly-labs/Diffra@pr/1", "item-1", TimeSpan.FromMinutes(10), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 3);
+        var first = store.TryAcquire("shepherd", "umbound/Diffra", "umbound/Diffra@pr/1", "item-1", TimeSpan.FromMinutes(10), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 3);
         Assert.True(first.Acquired);
         Assert.NotNull(first.Lease);
 
         // Same target refused.
-        var dupTarget = store.TryAcquire("shepherd", "rtkelly-labs/Diffra", "rtkelly-labs/Diffra@pr/1", "item-2", TimeSpan.FromMinutes(10), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 3);
+        var dupTarget = store.TryAcquire("shepherd", "umbound/Diffra", "umbound/Diffra@pr/1", "item-2", TimeSpan.FromMinutes(10), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 3);
         Assert.False(dupTarget.Acquired);
         Assert.Equal("target_leased", dupTarget.DenialReason);
 
         // Per-bot cap refused when maxPerBot=1.
-        var botCap = store.TryAcquire("shepherd", "rtkelly-labs/rig", "rtkelly-labs/rig@pr/2", "item-3", TimeSpan.FromMinutes(10), maxPerBot: 1, maxPerRepo: 2, maxGlobal: 3);
+        var botCap = store.TryAcquire("shepherd", "umbound/rig", "umbound/rig@pr/2", "item-3", TimeSpan.FromMinutes(10), maxPerBot: 1, maxPerRepo: 2, maxGlobal: 3);
         Assert.False(botCap.Acquired);
         Assert.Equal("bot_cap_exceeded", botCap.DenialReason);
 
         // Per-repo cap refused when maxPerRepo=1.
-        var repoCap = store.TryAcquire("scout", "rtkelly-labs/Diffra", "rtkelly-labs/Diffra@pr/3", "item-4", TimeSpan.FromMinutes(10), maxPerBot: 2, maxPerRepo: 1, maxGlobal: 3);
+        var repoCap = store.TryAcquire("scout", "umbound/Diffra", "umbound/Diffra@pr/3", "item-4", TimeSpan.FromMinutes(10), maxPerBot: 2, maxPerRepo: 1, maxGlobal: 3);
         Assert.False(repoCap.Acquired);
         Assert.Equal("repo_cap_exceeded", repoCap.DenialReason);
 
         // Second lease succeeds for another bot/repo, hitting global cap of 2.
-        var second = store.TryAcquire("scout", "rtkelly-labs/rig", "rtkelly-labs/rig@pr/4", "item-5", TimeSpan.FromMinutes(10), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 2);
+        var second = store.TryAcquire("scout", "umbound/rig", "umbound/rig@pr/4", "item-5", TimeSpan.FromMinutes(10), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 2);
         Assert.True(second.Acquired);
 
-        var globalCap = store.TryAcquire("brief", "rtkelly-labs/other", "rtkelly-labs/other@pr/5", "item-6", TimeSpan.FromMinutes(10), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 2);
+        var globalCap = store.TryAcquire("brief", "umbound/other", "umbound/other@pr/5", "item-6", TimeSpan.FromMinutes(10), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 2);
         Assert.False(globalCap.Acquired);
         Assert.Equal("global_cap_exceeded", globalCap.DenialReason);
 
@@ -54,7 +54,7 @@ public sealed class FactoryLeaseStoreTests : IDisposable
         var clock = new ManualClock(new DateTimeOffset(2026, 12, 30, 12, 0, 0, TimeSpan.Zero));
         var store = new FactoryLeaseStore(DbPath, clock);
 
-        var acquired = store.TryAcquire("shepherd", "rtkelly-labs/Diffra", "rtkelly-labs/Diffra@pr/10", "item-10", TimeSpan.FromMinutes(5));
+        var acquired = store.TryAcquire("shepherd", "umbound/Diffra", "umbound/Diffra@pr/10", "item-10", TimeSpan.FromMinutes(5));
         Assert.True(acquired.Acquired);
         var lease = acquired.Lease!;
 
@@ -69,7 +69,7 @@ public sealed class FactoryLeaseStoreTests : IDisposable
         Assert.Empty(store.ListActive());
 
         // New worker can now acquire the same target cleanly.
-        var reacquired = store.TryAcquire("shepherd", "rtkelly-labs/Diffra", "rtkelly-labs/Diffra@pr/10", "item-11", TimeSpan.FromMinutes(5));
+        var reacquired = store.TryAcquire("shepherd", "umbound/Diffra", "umbound/Diffra@pr/10", "item-11", TimeSpan.FromMinutes(5));
         Assert.True(reacquired.Acquired);
         Assert.NotNull(store.FindActiveForWorkItem("item-11"));
 
@@ -85,8 +85,8 @@ public sealed class FactoryLeaseStoreTests : IDisposable
         var clock = new ManualClock(new DateTimeOffset(2026, 12, 30, 12, 0, 0, TimeSpan.Zero));
         var store = new FactoryLeaseStore(DbPath, clock);
 
-        var shortLease = store.TryAcquire("shepherd", "rtkelly-labs/Diffra", "rtkelly-labs/Diffra@pr/1", "w1", TimeSpan.FromMinutes(2), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 4);
-        var longLease = store.TryAcquire("scout", "rtkelly-labs/rig", "rtkelly-labs/rig@pr/2", "w2", TimeSpan.FromMinutes(20), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 4);
+        var shortLease = store.TryAcquire("shepherd", "umbound/Diffra", "umbound/Diffra@pr/1", "w1", TimeSpan.FromMinutes(2), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 4);
+        var longLease = store.TryAcquire("scout", "umbound/rig", "umbound/rig@pr/2", "w2", TimeSpan.FromMinutes(20), maxPerBot: 2, maxPerRepo: 2, maxGlobal: 4);
         Assert.True(shortLease.Acquired && longLease.Acquired);
 
         clock.Advance(TimeSpan.FromMinutes(5));

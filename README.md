@@ -1,4 +1,4 @@
-# Software Factory (`rtkelly-labs/factory`)
+# Software Factory (`umbound/factory`)
 
 Standalone ADR 0031 software factory: deterministic work-item state machines, SQLite event ledger & lease store, trust-zone bot fleet doctor, rootless Podman sandbox adapter, Beads working memory (`rtkelly-labs/estate-memory`), and GitHub App installation token CLI.
 
@@ -14,8 +14,8 @@ dotnet format factory.slnx --verify-no-changes
 dotnet run --project src/Factory.Cli -- doctor
 dotnet run --project src/Factory.Cli -- bots doctor
 dotnet run --project src/Factory.Cli -- bots diagram --check
-dotnet run --project src/Factory.Cli -- bots run shepherd --target rtkelly-labs/Diffra@pr/42 --dry-run
-dotnet run --project src/Factory.Cli -- gh --account rtkelly-labs -- repo list rtkelly-labs
+dotnet run --project src/Factory.Cli -- bots run shepherd --target umbound/Diffra@pr/42 --dry-run
+dotnet run --project src/Factory.Cli -- gh --account umbound -- repo list umbound
 ```
 
 ## Architecture

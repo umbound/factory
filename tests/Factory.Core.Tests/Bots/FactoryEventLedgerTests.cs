@@ -89,8 +89,8 @@ public sealed class FactoryEventLedgerTests : IDisposable
         var clock = new ManualClock(t0);
         var ledger = new FactoryEventLedger(DbPath, clock);
         var bot = ShepherdBot();
-        var pr = new PullRequestTarget("rtkelly-labs/Diffra", 42, "fix/shepherd");
-        var target = new WorkTarget("rtkelly-labs/Diffra", "pr/42", PullRequest: pr);
+        var pr = new PullRequestTarget("umbound/Diffra", 42, "fix/shepherd");
+        var target = new WorkTarget("umbound/Diffra", "pr/42", PullRequest: pr);
 
         _ = ledger.AppendEvent("work/pr-42", new TriggeredEvent("shepherd", target, WorkTrigger.ShepherdCheckFailed, WorkKind.Shepherd), "k1", t0);
         _ = ledger.AppendEffectApplied("work/pr-42", "work/pr-42:1:0", "{\"ok\":true}", t0.AddSeconds(1));
@@ -135,10 +135,10 @@ public sealed class FactoryEventLedgerTests : IDisposable
         var t0 = new DateTimeOffset(2026, 12, 30, 12, 0, 0, TimeSpan.Zero);
         var ledger = new FactoryEventLedger(DbPath, new ManualClock(t0));
         var human = HumanActor.Verified("rtkelly13");
-        var pr = new PullRequestTarget("rtkelly-labs/Diffra", 7, "feat/x");
-        var target = new WorkTarget("rtkelly-labs/Diffra", "pr/7", pr);
+        var pr = new PullRequestTarget("umbound/Diffra", 7, "feat/x");
+        var target = new WorkTarget("umbound/Diffra", "pr/7", pr);
         var claim = new Claim("c1", "lint", ClaimTrust.Trusted, true, "h1", "summary");
-        var cluster = new ClaimCluster("cl1", "rtkelly-labs/Diffra:shepherd:1", "lint", ValueList.Of(claim), ChangeRequested: true);
+        var cluster = new ClaimCluster("cl1", "umbound/Diffra:shepherd:1", "lint", ValueList.Of(claim), ChangeRequested: true);
 
         WorkEvent[] events =
         [
@@ -165,7 +165,7 @@ public sealed class FactoryEventLedgerTests : IDisposable
             new AgedOutEvent("f1"),
             new VerdictEvent(human, "f1", "lint", VerdictOutcome.Useful),
             new AnswerEvent(human, "q1", "option a", "A", Requeue: true),
-            new LabelledReadyEvent(human, "rtkelly-labs/Diffra#12", ValueList.Of("dotnet test"), "testhash"),
+            new LabelledReadyEvent(human, "umbound/Diffra#12", ValueList.Of("dotnet test"), "testhash"),
             new QueuedToLandEvent(human, pr, false),
             new PolicyMergedEvent(human, "polsha"),
             new CategoryUnmutedEvent(human, "lint"),

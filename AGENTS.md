@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Standalone software factory repository (`rtkelly-labs/factory`), extracted from `rtkelly13/rig`.
+Standalone software factory repository (`umbound/factory`), extracted from `rtkelly13/rig`.
 
 ## Commands
 

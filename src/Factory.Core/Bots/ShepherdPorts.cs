@@ -174,7 +174,7 @@ public sealed class PodmanShepherdSandbox : IShepherdSandboxPort
     /// <summary>Creates a rootless Podman sandbox adapter.</summary>
     public PodmanShepherdSandbox(
         IProc proc,
-        string containerImage = "ghcr.io/rtkelly-labs/rig-factory-sandbox:latest",
+        string containerImage = "ghcr.io/umbound/rig-factory-sandbox:latest",
         string podmanExecutable = "podman")
     {
         ArgumentNullException.ThrowIfNull(proc);

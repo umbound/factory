@@ -8,7 +8,7 @@ namespace Factory.Core.Bots;
 /// <param name="LeaseId">Unique lease identifier.</param>
 /// <param name="BotId">Bot holding the lease.</param>
 /// <param name="Repository">Repository slug (<c>owner/name</c>).</param>
-/// <param name="Target">Canonical target string (for example, <c>rtkelly-labs/Diffra@pr/42</c>).</param>
+/// <param name="Target">Canonical target string (for example, <c>umbound/Diffra@pr/42</c>).</param>
 /// <param name="WorkItemId">Work item identifier owning the lease.</param>
 /// <param name="AcquiredAt">UTC acquisition time.</param>
 /// <param name="HeartbeatAt">UTC latest heartbeat time.</param>
