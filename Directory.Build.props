@@ -36,7 +36,7 @@
   <PropertyGroup>
     <Authors>Ryan Kelly</Authors>
     <Copyright>Copyright (c) 2026 Ryan Kelly</Copyright>
-    <RepositoryUrl>https://github.com/rtkelly-labs/factory.git</RepositoryUrl>
+    <RepositoryUrl>https://github.com/umbound/factory.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <DebugType>embedded</DebugType>
   </PropertyGroup>

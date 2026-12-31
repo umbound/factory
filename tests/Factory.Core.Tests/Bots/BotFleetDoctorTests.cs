@@ -31,7 +31,7 @@ public sealed class BotFleetDoctorTests
             Kind: "shepherd",
             Zone: zone,
             Enabled: false,
-            Scope: new BotScopeConfig(domains ?? ["pr-shepherd"], repos ?? ["rtkelly-labs/*"]),
+            Scope: new BotScopeConfig(domains ?? ["pr-shepherd"], repos ?? ["umbound/*"]),
             Schedule: "*/15 * * * *",
             AllowlistedReviewerBots: ["coderabbitai", "chatgpt-codex-connector"],
             Effects: effects ?? ["ReadWatermark", "AcquireLease", "ProduceChange", "VerifyEvidence", "PushPrBranch", "ResolveThread", "EmitFinding", "ReleaseLease"],
@@ -90,8 +90,8 @@ public sealed class BotFleetDoctorTests
     [Fact]
     public void Doctor_rejects_overlapping_domain_and_repo_scopes_including_wildcards()
     {
-        var wildcard = ValidShepherd(id: "shepherd-all", domains: ["pr-shepherd"], repos: ["rtkelly-labs/*"]);
-        var specific = ValidShepherd(id: "shepherd-diffra", domains: ["pr-shepherd"], repos: ["rtkelly-labs/Diffra"]);
+        var wildcard = ValidShepherd(id: "shepherd-all", domains: ["pr-shepherd"], repos: ["umbound/*"]);
+        var specific = ValidShepherd(id: "shepherd-diffra", domains: ["pr-shepherd"], repos: ["umbound/Diffra"]);
 
         var report = BotFleetDoctor.Validate(new BotFleetConfig([wildcard, specific]), RepoRoot());
 
@@ -102,8 +102,8 @@ public sealed class BotFleetDoctorTests
     [Fact]
     public void Doctor_allows_disjoint_domains_on_overlapping_repos()
     {
-        var shepherd = ValidShepherd(id: "shepherd", domains: ["pr-shepherd"], repos: ["rtkelly-labs/*"]);
-        var security = ValidShepherd(id: "security", domains: ["security-audit"], repos: ["rtkelly-labs/Diffra"]);
+        var shepherd = ValidShepherd(id: "shepherd", domains: ["pr-shepherd"], repos: ["umbound/*"]);
+        var security = ValidShepherd(id: "security", domains: ["security-audit"], repos: ["umbound/Diffra"]);
 
         var report = BotFleetDoctor.Validate(new BotFleetConfig([shepherd, security]), RepoRoot());
 
@@ -155,17 +155,17 @@ public sealed class BotFleetDoctorTests
     public void BotScopeConfig_and_BotFleetConfig_handle_wildcards_parsing_and_error_cases()
     {
         Assert.True(BotScopeConfig.RepoPatternMatches("*", "any/repo"));
-        Assert.True(BotScopeConfig.RepoPatternMatches("rtkelly-labs/Diffra", "rtkelly-labs/diffra"));
-        Assert.False(BotScopeConfig.RepoPatternMatches("", "rtkelly-labs/Diffra"));
-        Assert.False(BotScopeConfig.RepoPatternMatches("rtkelly-labs/Diffra", ""));
+        Assert.True(BotScopeConfig.RepoPatternMatches("umbound/Diffra", "umbound/diffra"));
+        Assert.False(BotScopeConfig.RepoPatternMatches("", "umbound/Diffra"));
+        Assert.False(BotScopeConfig.RepoPatternMatches("umbound/Diffra", ""));
 
         Assert.True(BotScopeConfig.ReposOverlap("*", "a/b"));
         Assert.True(BotScopeConfig.ReposOverlap("a/b", "*"));
-        Assert.True(BotScopeConfig.ReposOverlap("rtkelly-labs/*", "rtkelly-labs/*"));
-        Assert.False(BotScopeConfig.ReposOverlap("rtkelly-labs/*", "other/*"));
-        Assert.True(BotScopeConfig.ReposOverlap("rtkelly-labs/Diffra", "rtkelly-labs/*"));
-        Assert.True(BotScopeConfig.ReposOverlap("rtkelly-labs/Diffra", "rtkelly-labs/diffra"));
-        Assert.False(BotScopeConfig.ReposOverlap("", "rtkelly-labs/Diffra"));
+        Assert.True(BotScopeConfig.ReposOverlap("umbound/*", "umbound/*"));
+        Assert.False(BotScopeConfig.ReposOverlap("umbound/*", "other/*"));
+        Assert.True(BotScopeConfig.ReposOverlap("umbound/Diffra", "umbound/*"));
+        Assert.True(BotScopeConfig.ReposOverlap("umbound/Diffra", "umbound/diffra"));
+        Assert.False(BotScopeConfig.ReposOverlap("", "umbound/Diffra"));
 
         Assert.False(BotFleetRow.TryParseEffect(null, out _));
         Assert.False(BotFleetRow.TryParseEffect("   ", out _));

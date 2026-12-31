@@ -41,7 +41,7 @@ public sealed record FactoryTargetSpec(string Repository, string Ref, int? PullR
         var atIndex = trimmed.IndexOf('@', StringComparison.Ordinal);
         if (atIndex <= 0 || atIndex == trimmed.Length - 1)
         {
-            throw new ArgumentException($"Target '{target}' must have the form '<owner/repo>@<ref>' (for example, 'rtkelly-labs/Diffra@pr/42').", nameof(target));
+            throw new ArgumentException($"Target '{target}' must have the form '<owner/repo>@<ref>' (for example, 'umbound/Diffra@pr/42').", nameof(target));
         }
 
         var repository = trimmed[..atIndex].Trim();

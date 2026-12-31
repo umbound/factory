@@ -145,7 +145,7 @@ public sealed class BotsCommandTests : IDisposable
                   "kind": "shepherd",
                   "zone": "public",
                   "enabled": false,
-                  "scope": { "domains": ["pr-shepherd"], "repos": ["rtkelly-labs/*"] },
+                  "scope": { "domains": ["pr-shepherd"], "repos": ["umbound/*"] },
                   "schedule": "*/15 * * * *",
                   "allowlisted_reviewer_bots": [],
                   "effects": ["StageVaultNote", "MergePr"],
@@ -173,7 +173,7 @@ public sealed class BotsCommandTests : IDisposable
     public async Task Run_dry_run_validates_and_plans_without_mutating_github_or_running_containers()
     {
         var snapshot = new ShepherdPullRequestSnapshot(
-            new PullRequestTarget("rtkelly-labs/Diffra", 42, "feat/x"),
+            new PullRequestTarget("umbound/Diffra", 42, "feat/x"),
             "sha1",
             "main",
             false,
@@ -190,7 +190,7 @@ public sealed class BotsCommandTests : IDisposable
             "run",
             "shepherd",
             "--target",
-            "rtkelly-labs/Diffra@pr/42",
+            "umbound/Diffra@pr/42",
             "--dry-run",
             "--json");
 
@@ -207,7 +207,7 @@ public sealed class BotsCommandTests : IDisposable
     public async Task Run_executes_shepherd_pass_and_handles_invalid_target()
     {
         var snapshot = new ShepherdPullRequestSnapshot(
-            new PullRequestTarget("rtkelly-labs/Diffra", 42, "feat/x"),
+            new PullRequestTarget("umbound/Diffra", 42, "feat/x"),
             "sha1",
             "main",
             false,
@@ -225,7 +225,7 @@ public sealed class BotsCommandTests : IDisposable
             "run",
             "shepherd",
             "--target",
-            "rtkelly-labs/Diffra@pr/42");
+            "umbound/Diffra@pr/42");
 
         Assert.Equal(0, code);
         Assert.Equal(string.Empty, stderr);
@@ -249,7 +249,7 @@ public sealed class BotsCommandTests : IDisposable
             "run",
             "shepherd",
             "--target",
-            "rtkelly-labs/Diffra@pr/42",
+            "umbound/Diffra@pr/42",
             "--config",
             Path.Join(_temp.Path, "absent.json"));
         Assert.Equal(1, missingRunCode);
@@ -267,7 +267,7 @@ public sealed class BotsCommandTests : IDisposable
             "run",
             "shepherd",
             "--target",
-            "rtkelly-labs/Diffra@pr/42",
+            "umbound/Diffra@pr/42",
             "--config",
             malformedPath);
         Assert.Equal(1, badRunCfgCode);
@@ -276,7 +276,7 @@ public sealed class BotsCommandTests : IDisposable
         var unhealthyPath = Path.Join(_temp.Path, "unhealthy.json");
         await File.WriteAllTextAsync(
             unhealthyPath,
-            """{"bots":[{"id":"shepherd","kind":"shepherd","zone":"public","enabled":false,"scope":{"domains":["d"],"repos":["rtkelly-labs/*"]},"schedule":"*","allowlisted_reviewer_bots":[],"effects":["StageVaultNote"],"thresholds":{},"policy_file":"missing.md","mounts":[],"mcp_servers":[]}]}""",
+            """{"bots":[{"id":"shepherd","kind":"shepherd","zone":"public","enabled":false,"scope":{"domains":["d"],"repos":["umbound/*"]},"schedule":"*","allowlisted_reviewer_bots":[],"effects":["StageVaultNote"],"thresholds":{},"policy_file":"missing.md","mounts":[],"mcp_servers":[]}]}""",
             TestContext.Current.CancellationToken);
 
         var (unhealthyDocJsonCode, unhealthyDocJsonOut, _) = await RunAsync(CreateHost(), "doctor", "--config", unhealthyPath, "--json");
@@ -288,7 +288,7 @@ public sealed class BotsCommandTests : IDisposable
             "run",
             "shepherd",
             "--target",
-            "rtkelly-labs/Diffra@pr/42",
+            "umbound/Diffra@pr/42",
             "--config",
             unhealthyPath);
         Assert.Equal(1, unhealthyRunCode);

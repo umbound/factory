@@ -51,7 +51,7 @@ internal sealed class BotsCommand(ICliHandler<BotsCommand> handler)
         public string Bot { get; set; } = string.Empty;
 
         /// <summary>Target specification (<c>owner/repo@pr/42</c> or <c>owner/repo@ref</c>).</summary>
-        [CliOption(Name = "--target", Required = true, Description = "Target reference (for example, rtkelly-labs/Diffra@pr/42).")]
+        [CliOption(Name = "--target", Required = true, Description = "Target reference (for example, umbound/Diffra@pr/42).")]
         public string Target { get; set; } = string.Empty;
 
         /// <summary>Validate and plan without running containers or mutating GitHub.</summary>
