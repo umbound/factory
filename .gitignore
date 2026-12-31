@@ -1,0 +1,13 @@
+bin/
+obj/
+artifacts/
+TestResults/
+temp/
+.worktrees/
+TODO.md
+.vs/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal

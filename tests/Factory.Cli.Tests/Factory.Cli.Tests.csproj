@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/Factory.Cli/Factory.Cli.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Factory.Core.Tests/TempDir.cs" Link="Fakes/TempDir.cs" />
+    <Compile Include="../Factory.Core.Tests/Fakes/FakeProc.cs" Link="Fakes/FakeProc.cs" />
+    <Compile Include="../Factory.Core.Tests/Fakes/FakeHttp.cs" Link="Fakes/FakeHttp.cs" />
+    <Compile Include="../Factory.Core.Tests/Fakes/FakeShepherdPorts.cs" Link="Fakes/FakeShepherdPorts.cs" />
+    <Compile Include="../Factory.Core.Tests/Fakes/ManualClock.cs" Link="Fakes/ManualClock.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.mtp-v2" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="coverlet.MTP" />
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

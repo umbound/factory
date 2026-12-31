@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet:
+    name: Build, test & verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+      - name: Format check
+        run: dotnet format factory.slnx --verify-no-changes
+      - name: Strict build
+        run: dotnet build factory.slnx -c Release -p:FactoryStrictBuild=true
+      - name: Test
+        run: dotnet test --solution factory.slnx -c Release --no-build
+      - name: Fleet doctor & state-machine diagram check
+        run: |
+          dotnet run --project src/Factory.Cli -c Release --no-build -- bots doctor
+          dotnet run --project src/Factory.Cli -c Release --no-build -- bots diagram --check
